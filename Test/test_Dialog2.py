@@ -6,8 +6,6 @@ import os
 sys.path.append(os.path.join(os.path.dirname(__file__),"..",".."))
 import json
 from colorama import Fore, Back, Style
-from Utils import utils as utils
-
 from Utils.BaseClass import BaseClass
 from POM.HomePage import HomePage
 from POM.Dialog import DialogPage
@@ -31,10 +29,11 @@ class TestDialog2(BaseClass):
         dp.selectBtnCreateNewUser()
         #assert "Create new user" == dp.getTitleFromModal()
 
-        file = open("C:\\Users\\admin\\PycharmProjects\\jqueryui\\Datos\\users.json", "r")
-        jsondata = file.read()
-        obj = json.loads(jsondata)
-        users = obj['users']
+        file_path = os.path.join(os.path.dirname(__file__), "..", "Datos", "users.json")
+        file_path = os.path.abspath(file_path)
+        with open(file_path, "r", encoding="utf-8") as file:
+            users = json.load(file)
+            users = users["users"]
         #print(users)
         #print(len(users))
         listUsersAdded = []

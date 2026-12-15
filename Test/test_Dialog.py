@@ -4,10 +4,6 @@ import unittest
 import sys
 import os
 sys.path.append(os.path.join(os.path.dirname(__file__),"..",".."))
-import json
-from colorama import Fore, Back, Style
-from Utils import utils as utils
-
 from Utils.BaseClass import BaseClass
 from POM.HomePage import HomePage
 from POM.Dialog import DialogPage
@@ -27,7 +23,7 @@ class TestDialog(BaseClass):
         dp = DialogPage(driver)
         assert "default dialog which" in dp.readTextFromPopUp()
         dp.clickCloseOption()
-        driver.switch_to_default_content()
+        driver.switch_to.default_content()
         time.sleep(2)
         dp.selectModalForm()
         time.sleep(2)

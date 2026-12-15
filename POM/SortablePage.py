@@ -23,4 +23,6 @@ class SortablePage:
 
     def clickDraggableItem7(self):
         action = ActionChains(self.driver)
-        action.drag_and_drop_by_offset(self.driver.find_element(*SortableLocators.item7Box), 0, -100).perform()
+        item7 = self.driver.find_element(*SortableLocators.item7Box)
+        item5 = self.driver.find_element(By.CSS_SELECTOR, "#sortable>li:nth-child(5)")
+        action.click_and_hold(item7).move_to_element(item5).release().perform()

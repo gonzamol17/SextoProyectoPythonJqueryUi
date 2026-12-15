@@ -4,10 +4,6 @@ import unittest
 import sys
 import os
 sys.path.append(os.path.join(os.path.dirname(__file__),"..",".."))
-import json
-from colorama import Fore, Back, Style
-from Utils import utils as utils
-
 from Utils.BaseClass import BaseClass
 from POM.HomePage import HomePage
 from POM.DatePickerPage import DatePickerPage
@@ -41,9 +37,18 @@ class TestDatePicker(BaseClass):
         #    time.sleep(1)
         #y este metodo de abajo es otra forma y que se haga en el propio método
         #dentro del object de DatePicker
-        dp.selectYear("2023")
+        dp.selectYear("2025")
+        months = [
+            "January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December"
+        ]
         while dp.getCalendarMonth() != "June":
-            dp.nextMonthAndYear()
+            current_month = dp.getCalendarMonth()
+            if months.index(current_month) < months.index("June"):
+                dp.nextMonthAndYear()
+            else:
+                dp.previousMonthAndYear()
+
             time.sleep(1)
         time.sleep(2)
         print("Month Selected " + dp.getCalendarMonth())

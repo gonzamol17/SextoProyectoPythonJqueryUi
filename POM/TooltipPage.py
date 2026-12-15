@@ -32,8 +32,8 @@ class ToolTipPage:
         time.sleep(2)
 
     def clickSecondTooltip(self):
-        self.driver.find_element(*ToolTipLocators.outHover).click()
-        self.driver.find_element(*ToolTipLocators.secondTooltip).click()
+        second = self.driver.find_element(*ToolTipLocators.secondTooltip)
+        action = ActionChains(self.driver)
+        action.move_to_element(second).perform()
+        time.sleep(2)
 
-        #action = ActionChains(self.driver)
-        #action.send_keys(self.driver.find_element(*ToolTipLocators.firstTooltip)).perform()
